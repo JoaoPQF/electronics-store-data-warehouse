@@ -5,7 +5,7 @@ import jakarta.persistence.EntityTransaction;
 
 import java.util.function.Function;
 
-/** Centraliza commit, rollback e fechamento do contexto JPA. */
+
 public final class TransacaoJpa {
 
     private TransacaoJpa() {
