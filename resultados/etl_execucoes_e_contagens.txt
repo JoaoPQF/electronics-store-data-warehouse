@@ -1,0 +1,39 @@
+# Execução real do PostgreSQL 18.3 em 30/11/2026. Origem carregada pelo menu 1 do Java para a demonstração.
+
+## Antes da demonstração
+pedidos_oltp|pedidos_validos
+2300|2150
+
+origem|itens|unidades|bruto|desconto|liquido
+OLTP|3774|4616|11521148.40|185900.12|11335248.28
+Estrela|3774|4616|11521148.40|185900.12|11335248.28
+Floco|3774|4616|11521148.40|185900.12|11335248.28
+
+## Depois da mudança para Recife e do pedido PIX pelo Java
+pedidos_oltp|pedidos_validos
+2301|2151
+
+origem|itens|unidades|bruto|desconto|liquido
+OLTP|3775|4618|11527528.20|186091.51|11341436.69
+Estrela|3775|4618|11527528.20|186091.51|11341436.69
+Floco|3775|4618|11527528.20|186091.51|11341436.69
+
+esquema|dimensao|linhas
+dw_estrela|dim_cliente|221
+dw_estrela|dim_loja|5
+dw_estrela|dim_produto|100
+dw_estrela|dim_tempo|1096
+dw_floco|dim_categoria|10
+dw_floco|dim_cidade|5
+dw_floco|dim_cliente|221
+dw_floco|dim_departamento|6
+dw_floco|dim_estado|2
+dw_floco|dim_loja|5
+dw_floco|dim_produto|100
+dw_floco|dim_tempo|1096
+
+## Auditoria do banco carregado pelo Java
+execucao_id|inicio|fim|modo|pedidos_origem|itens_origem|itens_elegiveis|fatos_antes|fatos_depois|inseridos|atualizados|removidos|clientes_versionados
+1|2026-11-30 20:45:23.911292|2026-11-30 20:45:24.752069|inicial|2300|4039|3774|0|3774|3774|0|0|0
+2|2026-11-30 20:45:37.183451|2026-11-30 20:45:37.405922|incremental|2300|4039|3774|3774|3774|0|0|0|1
+3|2026-11-30 20:45:44.250227|2026-11-30 20:45:44.481153|incremental|2301|4040|3775|3774|3775|1|0|0|0

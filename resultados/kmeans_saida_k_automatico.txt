@@ -1,0 +1,21 @@
+QUANTIDADE DE CLIENTES ANALISADOS: 219
+
+SILHUETA POR k (parametro n_init=10, random_state=42):
+  k=2: 0.6362  <- escolhido
+  k=3: 0.4196
+  k=4: 0.4086
+  k=5: 0.4001
+  k=6: 0.4066
+
+RESUMO DOS GRUPOS (k=2):
+                             perfil  quantidade_clientes  media_pedidos  media_itens  media_gasto  ticket_medio
+grupo                                                                                                          
+0            Perfil 1 (gasto maior)                   31          26.77        58.55    178619.64       6697.43
+1      Perfil 2 (gasto decrescente)                  188           7.02        14.90     30840.64       4140.20
+
+CENTROIDES PADRONIZADOS (referencia tecnica):
+   frequencia_pedidos  quantidade_itens  valor_total_gasto  ticket_medio
+0               2.076             2.068              2.148         1.101
+1              -0.342            -0.341             -0.354        -0.181
+
+Arquivos gerados em /home/claude/final/resultados

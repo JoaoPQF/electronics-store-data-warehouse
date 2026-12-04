@@ -1,0 +1,4 @@
+﻿modelo,juncoes,repeticoes,mediana_ms,media_ms,min_ms,max_ms
+OLTP (public),"3 junções (item→pedido, produto, categoria)",30,3.806,3.864,3.728,5.121
+DW estrela,"2 junções (tempo, produto)",30,2.186,2.337,2.098,2.942
+DW floco de neve,"3 junções (tempo, produto, categoria)",30,4.361,4.407,2.832,7.646

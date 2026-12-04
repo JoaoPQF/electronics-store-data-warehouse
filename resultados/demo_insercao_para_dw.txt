@@ -1,0 +1,117 @@
+-- Plano B da apresentação. Executar o arquivo inteiro em uma cópia com a carga inicial.
+-- O ROLLBACK restaura as linhas. Os números reservados pelas sequências podem avançar.
+BEGIN ISOLATION LEVEL REPEATABLE READ;
+
+SELECT (SELECT count(*) FROM public.pedido) AS pedidos_antes,
+       (SELECT count(*) FROM dw_estrela.fato_venda) AS fatos_estrela_antes,
+       (SELECT count(*) FROM dw_floco.fato_venda) AS fatos_floco_antes;
+
+CREATE TEMP TABLE demo_execucao (etapa text, execucao_id bigint) ON COMMIT DROP;
+CREATE TEMP TABLE demo_item (item_id bigint) ON COMMIT DROP;
+
+DO $endereco$
+BEGIN
+    UPDATE public.pessoa SET cidade = 'Recife', uf = 'PE', versao = versao + 1
+    WHERE id = 1 AND (upper(trim(cidade)), upper(trim(uf))) IS DISTINCT FROM ('RECIFE', 'PE');
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Use uma cópia da carga inicial com o cliente 1 residindo fora de Recife/PE.';
+    END IF;
+END
+$endereco$;
+
+-- Primeira auditoria: a nova versão passa a valer antes da venda.
+INSERT INTO demo_execucao VALUES ('1. Endereço', staging.executar_etl('incremental'));
+
+DO $venda$
+DECLARE
+    preco numeric;
+    bruto numeric;
+    desconto_pix numeric;
+    instante timestamp := clock_timestamp() AT TIME ZONE 'America/Sao_Paulo';
+    pagamento_novo bigint;
+    pedido_novo bigint;
+    item_novo bigint;
+BEGIN
+    SELECT p.preco INTO STRICT preco FROM public.produto p WHERE p.id = 1 AND p.ativo;
+    bruto := preco * 2;
+    desconto_pix := round(bruto * 0.03, 2);
+    INSERT INTO public.pagamento (data_pagamento, forma_pagamento, valor)
+    VALUES (instante, 'PIX', bruto - desconto_pix) RETURNING id INTO pagamento_novo;
+    INSERT INTO public.pedido (data_hora, status, cliente_id, loja_id, pagamento_id)
+    VALUES (instante, 'PAGO', 1, 1, pagamento_novo) RETURNING id INTO pedido_novo;
+    INSERT INTO public.item_pedido
+        (pedido_id, produto_id, quantidade, preco_unitario, valor_bruto, desconto, valor_liquido)
+    VALUES (pedido_novo, 1, 2, preco, bruto, desconto_pix, bruto - desconto_pix)
+    RETURNING id INTO item_novo;
+    INSERT INTO demo_item VALUES (item_novo);
+END
+$venda$;
+
+-- Segunda auditoria: o item novo entra nos dois modelos.
+INSERT INTO demo_execucao VALUES ('2. Venda', staging.executar_etl('incremental'));
+
+SELECT d.etapa, e.execucao_id, e.inseridos, e.atualizados, e.removidos, e.clientes_versionados
+FROM demo_execucao d JOIN staging.execucao_etl e USING (execucao_id) ORDER BY d.etapa;
+
+SELECT (SELECT count(*) FROM public.pedido) AS pedidos_depois,
+       (SELECT count(*) FROM dw_estrela.fato_venda) AS fatos_estrela_depois,
+       (SELECT count(*) FROM dw_floco.fato_venda) AS fatos_floco_depois;
+
+SELECT cidade, uf, validade_inicio, validade_fim, atual
+FROM dw_estrela.dim_cliente WHERE cliente_id = 1 ORDER BY validade_inicio;
+
+WITH fatos_cliente AS (
+    SELECT 'Estrela' AS modelo, f.item_pedido_id, f.pedido_id, f.data_hora, f.quantidade,
+           f.valor_bruto, f.desconto, f.valor_liquido, c.cidade, c.uf
+    FROM dw_estrela.fato_venda f JOIN dw_estrela.dim_cliente c USING (cliente_sk)
+    WHERE c.cliente_id = 1
+    UNION ALL
+    SELECT 'Floco' AS modelo, f.item_pedido_id, f.pedido_id, f.data_hora, f.quantidade,
+           f.valor_bruto, f.desconto, f.valor_liquido, c.cidade, c.uf
+    FROM dw_floco.fato_venda f JOIN dw_floco.dim_cliente c USING (cliente_sk)
+    WHERE c.cliente_id = 1
+), exemplos AS (
+    SELECT f.*, (f.item_pedido_id = d.item_id) AS venda_nova,
+           row_number() OVER (PARTITION BY f.modelo, (f.item_pedido_id = d.item_id)
+                              ORDER BY f.data_hora DESC, f.item_pedido_id DESC) AS posicao
+    FROM fatos_cliente f CROSS JOIN demo_item d
+)
+SELECT e.modelo, e.venda_nova, e.pedido_id, e.data_hora, e.cidade, e.uf,
+       e.quantidade, e.valor_bruto, e.desconto, e.valor_liquido, pg.valor AS valor_pago_no_pedido
+FROM exemplos e JOIN public.pedido p ON p.id = e.pedido_id
+LEFT JOIN public.pagamento pg ON pg.id = p.pagamento_id
+WHERE e.posicao = 1 ORDER BY e.modelo, e.venda_nova DESC;
+
+ROLLBACK;
+
+/* Saída de referência desta demonstração no PostgreSQL 18.3 (30/11/2026).
+ pedidos_antes | fatos_estrela_antes | fatos_floco_antes 
+---------------+---------------------+-------------------
+          2300 |                3774 |              3774
+(1 row)
+
+    etapa    | execucao_id | inseridos | atualizados | removidos | clientes_versionados 
+-------------+-------------+-----------+-------------+-----------+----------------------
+ 1. Endereço |          14 |         0 |           0 |         0 |                    1
+ 2. Venda    |          15 |         1 |           0 |         0 |                    0
+(2 rows)
+
+ pedidos_depois | fatos_estrela_depois | fatos_floco_depois 
+----------------+----------------------+--------------------
+           2301 |                 3775 |               3775
+(1 row)
+
+      cidade      | uf |      validade_inicio       |        validade_fim        | atual 
+------------------+----+----------------------------+----------------------------+-------
+ LAURO DE FREITAS | BA | -infinity                  | 2026-11-30 20:45:28.457173 | f
+ RECIFE           | PE | 2026-11-30 20:45:28.457173 |                            | t
+(2 rows)
+
+ modelo  | venda_nova | pedido_id |         data_hora          |      cidade      | uf | quantidade | valor_bruto | desconto | valor_liquido | valor_pago_no_pedido 
+---------+------------+-----------+----------------------------+------------------+----+------------+-------------+----------+---------------+----------------------
+ Estrela | t          |      2301 | 2026-11-30 20:45:28.675419 | RECIFE           | PE |          2 |     6379.80 |   191.39 |       6188.41 |              6188.41
+ Estrela | f          |       812 | 2026-10-02 17:48:00        | LAURO DE FREITAS | BA |          1 |      979.90 |    29.40 |        950.50 |               950.50
+ Floco   | t          |      2301 | 2026-11-30 20:45:28.675419 | RECIFE           | PE |          2 |     6379.80 |   191.39 |       6188.41 |              6188.41
+ Floco   | f          |       812 | 2026-10-02 17:48:00        | LAURO DE FREITAS | BA |          1 |      979.90 |    29.40 |        950.50 |               950.50
+(4 rows)
+*/
