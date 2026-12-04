@@ -7,10 +7,7 @@ import jakarta.persistence.Persistence;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Cria uma unica fabrica JPA por processo. A conexao e gerenciada pelo Hibernate.
- * Nao ha uso direto de Connection, PreparedStatement ou ResultSet.
- */
+
 public final class JpaUtil {
 
     private static EntityManagerFactory factory;
@@ -18,11 +15,11 @@ public final class JpaUtil {
     private JpaUtil() {
     }
 
-    /** Banco padrao do projeto integrado: o mesmo onde o ETL cria os esquemas do Data Warehouse. */
+  
     private static final String URL_PADRAO = "jdbc:postgresql://localhost:5432/ecommerce_bd2";
 
     private static EntityManagerFactory criarFactory() {
-        // Chaves padronizadas da especificacao JPA: valem para qualquer provedor (Hibernate, EclipseLink).
+      
         Map<String, Object> configuracoes = new HashMap<>();
         configuracoes.put("jakarta.persistence.jdbc.url", ambiente("DB_URL", URL_PADRAO));
         configuracoes.put("jakarta.persistence.jdbc.user", ambiente("DB_USER", "postgres"));
