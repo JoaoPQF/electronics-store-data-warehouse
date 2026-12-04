@@ -56,7 +56,7 @@ def main():
     con = conectar()
     cur = con.cursor()
 
-    # 1) As tres consultas precisam responder o mesmo.
+
     resultados = {}
     for nome, (_, sql) in CONSULTAS.items():
         cur.execute(sql)
@@ -67,7 +67,7 @@ def main():
             raise ValueError(f"Resultado de {nome} diverge do OLTP!")
     print(f"Equivalência OK: as 3 consultas retornam as mesmas {len(referencia)} linhas.\n")
 
-    # 2) Tempos
+ 
     linhas_csv = []
     print(f"{'Modelo':20} {'Junções':42} {'mediana':>9} {'média':>9} {'mín':>8} {'máx':>8}  (ms, n={REPETICOES})")
     for nome, (juncoes, sql) in CONSULTAS.items():
