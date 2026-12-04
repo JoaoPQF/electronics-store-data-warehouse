@@ -28,14 +28,7 @@ import jakarta.persistence.EntityManager;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Persiste, via JPA, a massa deterministica produzida por {@link GeradorDados}:
- * 220 clientes, 100 produtos, 10 categorias, 5 lojas (+5 funcionarios) e 2.300 pedidos
- * entre 01/01/2024 e 31/10/2026. So roda em base vazia.
- *
- * <p>A ordem de persistencia (lojas, categorias, produtos, clientes, funcionarios, pedidos)
- * determina os IDs IDENTITY e precisa ser a mesma de {@link ExportadorSql}.</p>
- */
+
 public final class CargaDadosService {
 
     private static final int TAMANHO_LOTE = 100;
@@ -116,7 +109,7 @@ public final class CargaDadosService {
         });
     }
 
-    /** IDs em ordem crescente: a posicao na lista corresponde ao indice usado pelo gerador. */
+  
     private Referencias carregarReferencias() {
         return TransacaoJpa.consultar(em -> new Referencias(
                 em.createQuery("SELECT c.id FROM Cliente c ORDER BY c.id", Long.class).getResultList(),
