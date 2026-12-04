@@ -5,10 +5,7 @@ import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Implementacao reutilizavel; a transacao e controlada pela camada de servico.
- * Um EntityManager e compartilhado pelos repositories durante a mesma operacao.
- */
+
 public abstract class JpaGenericRepository<T> implements GenericDAO<T, Long> {
 
     protected final EntityManager em;
