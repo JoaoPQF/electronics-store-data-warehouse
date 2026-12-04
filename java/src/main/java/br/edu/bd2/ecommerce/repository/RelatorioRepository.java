@@ -14,7 +14,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/** 11 consultas JPQL (incluindo duas NamedQuery), com recursos do enunciado. */
+
 public final class RelatorioRepository {
 
     private final EntityManager em;
@@ -23,7 +23,7 @@ public final class RelatorioRepository {
         this.em = em;
     }
 
-    // 01 - NamedQuery, JOIN FETCH e parametros nomeados.
+ 
     public List<Pedido> pedidosPorPeriodo(LocalDateTime inicio, LocalDateTime fim) {
         return em.createNamedQuery("Pedido.porPeriodo", Pedido.class)
                 .setParameter("inicio", inicio)
@@ -31,14 +31,14 @@ public final class RelatorioRepository {
                 .getResultList();
     }
 
-    // 02 - NamedQuery e filtro de categoria.
+
     public List<Produto> produtosAtivosDaCategoria(Long categoriaId) {
         return em.createNamedQuery("Produto.ativosPorCategoria", Produto.class)
                 .setParameter("categoriaId", categoriaId)
                 .getResultList();
     }
 
-    // 03 - JOIN e ORDER BY.
+
     public List<Pedido> pedidosDoCliente(Long clienteId) {
         return em.createQuery(
                         "SELECT p FROM Pedido p JOIN p.cliente c " +
@@ -47,7 +47,7 @@ public final class RelatorioRepository {
                 .getResultList();
     }
 
-    // 04 - Agregacao por loja, GROUP BY.
+
     public List<FaturamentoLoja> faturamentoPorLoja() {
         return em.createQuery(
                         "SELECT NEW br.edu.bd2.ecommerce.dto.FaturamentoLoja(" +
@@ -60,7 +60,7 @@ public final class RelatorioRepository {
                 .getResultList();
     }
 
-    // 05 - GROUP BY e HAVING.
+
     public List<TotalCliente> clientesComTotalAcimaDe(BigDecimal minimo) {
         return em.createQuery(
                         "SELECT NEW br.edu.bd2.ecommerce.dto.TotalCliente(" +
@@ -76,7 +76,7 @@ public final class RelatorioRepository {
                 .getResultList();
     }
 
-    // 06 - Subconsulta correlacionada (NOT EXISTS).
+ 
     public List<Produto> produtosNuncaIncluidosEmPedidos() {
         return em.createQuery(
                         "SELECT p FROM Produto p WHERE NOT EXISTS (" +
@@ -85,7 +85,7 @@ public final class RelatorioRepository {
                 .getResultList();
     }
 
-    // 07 - Agregacao, ordenacao e paginacao (setFirstResult/setMaxResults).
+
     public List<ProdutoMaisVendido> rankingProdutos(int pagina, int tamanho) {
         if (pagina < 0 || tamanho < 1 || tamanho > 100) {
             throw new IllegalArgumentException("Paginacao invalida.");
@@ -103,7 +103,7 @@ public final class RelatorioRepository {
                 .getResultList();
     }
 
-    // 08 - JOIN por categoria e agregacao.
+
     public List<FaturamentoCategoria> faturamentoPorCategoria() {
         return em.createQuery(
                         "SELECT NEW br.edu.bd2.ecommerce.dto.FaturamentoCategoria(" +
@@ -116,7 +116,7 @@ public final class RelatorioRepository {
                 .getResultList();
     }
 
-    // 09 - Parametro enum.
+
     public List<Pedido> pedidosPorStatus(StatusPedido status, int limite) {
         return em.createQuery(
                         "SELECT p FROM Pedido p WHERE p.status = :status ORDER BY p.dataHora DESC",
@@ -126,7 +126,7 @@ public final class RelatorioRepository {
                 .getResultList();
     }
 
-    // 10 - JOIN FETCH da colecao para evitar N+1 no detalhe.
+
     public List<Pedido> pedidosComItens(Long pedidoId) {
         return em.createQuery(
                         "SELECT DISTINCT p FROM Pedido p LEFT JOIN FETCH p.itens " +
@@ -135,7 +135,6 @@ public final class RelatorioRepository {
                 .getResultList();
     }
 
-    // 11 - Agrupamento por meio de pagamento.
     public List<RecebimentoPorForma> recebimentosPorForma() {
         return em.createQuery(
                         "SELECT NEW br.edu.bd2.ecommerce.dto.RecebimentoPorForma(" +
