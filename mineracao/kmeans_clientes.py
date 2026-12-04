@@ -1,14 +1,4 @@
-"""Mineracao de clientes do e-commerce usando K-means (agrupamento por frequencia e valor de compra).
 
-Requisitos: Python 3.10+, pandas, scikit-learn, SQLAlchemy e psycopg2-binary (requirements.txt).
-Execute depois de instalar/carregar o Data Warehouse (instalar_pgadmin.sql).
-
-O numero de grupos k NAO e fixado "no olho": o script testa k = 2..6, calcula o coeficiente de
-silhueta de cada um e usa o melhor. Para forcar um valor:  K=3 python mineracao/kmeans_clientes.py
-
-Saidas (pasta resultados/):
-    clientes_classificados_kmeans_k<k>.csv, resumo_grupos_kmeans_k<k>.csv, silhueta_por_k.csv
-"""
 import os
 from pathlib import Path
 
