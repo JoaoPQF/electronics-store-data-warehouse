@@ -1,18 +1,4 @@
-"""Compara o tempo da MESMA pergunta de negocio no OLTP, no modelo estrela e no floco de neve.
 
-Pergunta: total liquido por ano e categoria.
-
-Um unico EXPLAIN ANALYZE e ruidoso; por isso o script faz aquecimento e repete cada consulta N vezes,
-registrando mediana, media, minimo e maximo do "Execution Time" informado pelo PostgreSQL.
-Tambem confere se as tres consultas retornam os mesmos valores.
-
-Uso:
-    pip install psycopg2-binary
-    python olap/comparar_tempos.py            # 30 repeticoes
-    python olap/comparar_tempos.py 100        # 100 repeticoes
-Variaveis de ambiente: DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD.
-Saida: resultados/comparacao_tempos.csv
-"""
 import csv
 import json
 import os
