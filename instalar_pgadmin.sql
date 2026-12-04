@@ -256,8 +256,7 @@ RETURNS text LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
     texto text;
 BEGIN
-    -- Em UTF8, NFD separa a letra e a marca de acento tanto para "ã" quanto para "a" + til.
-    -- WIN1252 e LATIN1 só representam a grafia composta dos acentos portugueses.
+  
     IF getdatabaseencoding() = 'UTF8' THEN
         texto := normalize(regexp_replace(normalize(valor, NFD) COLLATE "C",
                                          $marcas$[\u0300-\u036F]$marcas$, '', 'g'), NFC);
@@ -270,8 +269,7 @@ BEGIN
 END;
 $$;
 
--- Ao reinstalar sobre um DW anterior, preserve as chaves e datas do histórico SCD2.
--- Na hierarquia do floco, reúna grafias equivalentes antes de retirar a grafia antiga.
+
 DO $normalizar_legado$
 DECLARE
     esquema text;
@@ -588,8 +586,7 @@ BEGIN
     LEFT JOIN staging.estado_item e USING(item_pedido_id)
     WHERE i.status_pedido <> 'CANCELADO' AND e.assinatura IS DISTINCT FROM i.assinatura;
 
-    -- Uma venda antiga pode ter sido carregada com a versão atual do cliente.
-    -- A assinatura dos dados de origem não detecta esse vínculo incorreto.
+  
     FOREACH v_esquema IN ARRAY ARRAY['dw_estrela', 'dw_floco'] LOOP
         EXECUTE format($sql$
             INSERT INTO staging.item_alterado
