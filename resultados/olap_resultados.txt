@@ -1,6 +1,6 @@
-Pares estrela x floco conferidos: 10 | divergentes: nenhum | consultas sem linhas: nenhuma
+Pares estrela x floco conferidos: 10 | divergentes: nenhum |
 
-### 1.1 Estrela: total liquido por ano e trimestre, com subtotais  (16 linhas)
+### 1.1 Estrela: total liquido por ano e trimestre, com subtotais  
 ano | trimestre | total_vendas
 2024 | 1 | 572,278.80
 2024 | 2 | 773,969.12
@@ -17,9 +17,9 @@ ano | trimestre | total_vendas
 2026 | 3 | 1,163,143.28
 2026 | 4 | 484,905.28
 2026 | - | 3,998,939.64
-... (+1 linhas)
 
-### 1.1 Floco de neve  (16 linhas)
+
+### 1.1 Floco de neve  
 ano | trimestre | total_vendas
 2024 | 1 | 572,278.80
 2024 | 2 | 773,969.12
@@ -36,9 +36,9 @@ ano | trimestre | total_vendas
 2026 | 3 | 1,163,143.28
 2026 | 4 | 484,905.28
 2026 | - | 3,998,939.64
-... (+1 linhas)
 
-### 1.2 Estrela: total por departamento e categoria, com subtotal por departamento  (17 linhas)
+
+### 1.2 Estrela: total por departamento e categoria, com subtotal por departamento  
 departamento | categoria | total_vendas
 ACESSORIOS | PERIFERICOS | 399,193.60
 ACESSORIOS | - | 399,193.60
@@ -55,9 +55,9 @@ REDES | ROTEADORES | 179,762.34
 REDES | - | 179,762.34
 TELEFONIA | CELULARES | 1,959,029.47
 TELEFONIA | TABLETS | 860,951.76
-... (+2 linhas)
 
-### 1.2 Floco de neve  (17 linhas)
+
+### 1.2 Floco de neve  
 departamento | categoria | total_vendas
 ACESSORIOS | PERIFERICOS | 399,193.60
 ACESSORIOS | - | 399,193.60
@@ -74,9 +74,8 @@ REDES | ROTEADORES | 179,762.34
 REDES | - | 179,762.34
 TELEFONIA | CELULARES | 1,959,029.47
 TELEFONIA | TABLETS | 860,951.76
-... (+2 linhas)
 
-### 2.1 Estrela: ano -> mes  (34 linhas)
+### 2.1 Estrela: ano -> mes  
 ano | mes | total_vendas
 2024 | 1 | 155,313.71
 2024 | 2 | 130,548.45
@@ -93,9 +92,9 @@ ano | mes | total_vendas
 2025 | 1 | 278,405.43
 2025 | 2 | 236,432.45
 2025 | 3 | 241,264.13
-... (+19 linhas)
 
-### 2.1 Floco de neve  (34 linhas)
+
+### 2.1 Floco de neve  
 ano | mes | total_vendas
 2024 | 1 | 155,313.71
 2024 | 2 | 130,548.45
@@ -112,9 +111,9 @@ ano | mes | total_vendas
 2025 | 1 | 278,405.43
 2025 | 2 | 236,432.45
 2025 | 3 | 241,264.13
-... (+19 linhas)
 
-### 2.2 Estrela: departamento -> categoria -> produto  (96 linhas)
+
+### 2.2 Estrela: departamento -> categoria -> produto  
 departamento | categoria | produto | unidades | total_vendas
 ACESSORIOS | PERIFERICOS | HEADSET GAMER LUMINA O67 ESTEREO | 63 | 25,450.67
 ACESSORIOS | PERIFERICOS | HEADSET GAMER ZENITH N71 7.1 | 32 | 7,271.72
@@ -131,9 +130,9 @@ AUDIO E VIDEO | FONES DE OUVIDO | FONE BLUETOOTH NORDIK P28 IN-EAR | 209 | 168,7
 AUDIO E VIDEO | FONES DE OUVIDO | FONE BLUETOOTH SOLARIS E48 OVER-EAR | 36 | 18,368.06
 AUDIO E VIDEO | FONES DE OUVIDO | FONE BLUETOOTH VORTEX L78 TWS | 96 | 105,774.52
 AUDIO E VIDEO | FONES DE OUVIDO | FONE COM FIO ORBIT Q65 USB-C | 38 | 19,070.25
-... (+81 linhas)
 
-### 2.2 Floco de neve  (96 linhas)
+
+### 2.2 Floco de neve 
 departamento | categoria | produto | unidades | total_vendas
 ACESSORIOS | PERIFERICOS | HEADSET GAMER LUMINA O67 ESTEREO | 63 | 25,450.67
 ACESSORIOS | PERIFERICOS | HEADSET GAMER ZENITH N71 7.1 | 32 | 7,271.72
@@ -150,25 +149,25 @@ AUDIO E VIDEO | FONES DE OUVIDO | FONE BLUETOOTH NORDIK P28 IN-EAR | 209 | 168,7
 AUDIO E VIDEO | FONES DE OUVIDO | FONE BLUETOOTH SOLARIS E48 OVER-EAR | 36 | 18,368.06
 AUDIO E VIDEO | FONES DE OUVIDO | FONE BLUETOOTH VORTEX L78 TWS | 96 | 105,774.52
 AUDIO E VIDEO | FONES DE OUVIDO | FONE COM FIO ORBIT Q65 USB-C | 38 | 19,070.25
-... (+81 linhas)
 
-### 3.1 Estrela: somente vendas do ano de 2025 (ajuste o ano se necessario)  (1 linhas)
+
+### 3.1 Estrela: somente vendas do ano de 2025 (ajuste o ano se necessario) 
 ano | total_vendas
 2025 | 4,388,752.64
 
-### 3.1 Floco de neve  (1 linhas)
+### 3.1 Floco de neve 
 ano | total_vendas
 2025 | 4,388,752.64
 
-### 3.2 Estrela: somente canal ONLINE  (1 linhas)
+### 3.2 Estrela: somente canal ONLINE  
 canal | unidades | total_vendas
 ONLINE | 2579 | 6,398,987.88
 
-### 3.2 Floco de neve  (1 linhas)
+### 3.2 Floco de neve 
 canal | unidades | total_vendas
 ONLINE | 2579 | 6,398,987.88
 
-### 4.1 Estrela: ano + UF da loja + departamento  (8 linhas)
+### 4.1 Estrela: ano + UF da loja + departamento 
 ano | uf | departamento | total_vendas
 2025 | BA | COMPUTACAO | 1,642,705.62
 2025 | BA | TELEFONIA | 1,010,435.87
@@ -179,7 +178,7 @@ ano | uf | departamento | total_vendas
 2026 | SP | COMPUTACAO | 120,104.82
 2026 | SP | TELEFONIA | 98,648.31
 
-### 4.1 Floco de neve  (8 linhas)
+### 4.1 Floco de neve  
 ano | uf | departamento | total_vendas
 2025 | BA | COMPUTACAO | 1,642,705.62
 2025 | BA | TELEFONIA | 1,010,435.87
@@ -190,7 +189,7 @@ ano | uf | departamento | total_vendas
 2026 | SP | COMPUTACAO | 120,104.82
 2026 | SP | TELEFONIA | 98,648.31
 
-### 4.2 Estrela: canal + ano + estado do cliente  (8 linhas)
+### 4.2 Estrela: canal + ano + estado do cliente  
 ano | uf | canal | total_vendas
 2025 | BA | FISICA | 1,623,329.44
 2025 | BA | ONLINE | 1,430,285.70
@@ -201,7 +200,7 @@ ano | uf | canal | total_vendas
 2026 | SP | FISICA | 263,776.87
 2026 | SP | ONLINE | 228,277.97
 
-### 4.2 Floco de neve (cliente e loja permanecem dimensoes próprias)  (8 linhas)
+### 4.2 Floco de neve (cliente e loja permanecem dimensoes próprias)  
 ano | uf | canal | total_vendas
 2025 | BA | FISICA | 1,623,329.44
 2025 | BA | ONLINE | 1,430,285.70
@@ -212,7 +211,7 @@ ano | uf | canal | total_vendas
 2026 | SP | FISICA | 263,776.87
 2026 | SP | ONLINE | 228,277.97
 
-### 5.1 Estrela: departamentos nas linhas e canais nas colunas  (6 linhas)
+### 5.1 Estrela: departamentos nas linhas e canais nas colunas  
 departamento | online | loja_fisica | total
 ACESSORIOS | 218,004.59 | 181,189.01 | 399,193.60
 AUDIO E VIDEO | 1,466,788.05 | 1,102,692.84 | 2,569,480.89
@@ -221,7 +220,7 @@ GAMES | 344,764.17 | 239,456.68 | 584,220.85
 REDES | 112,242.16 | 67,520.18 | 179,762.34
 TELEFONIA | 1,599,512.90 | 1,220,468.33 | 2,819,981.23
 
-### 5.1 Floco de neve  (6 linhas)
+### 5.1 Floco de neve 
 departamento | online | loja_fisica | total
 ACESSORIOS | 218,004.59 | 181,189.01 | 399,193.60
 AUDIO E VIDEO | 1,466,788.05 | 1,102,692.84 | 2,569,480.89
@@ -230,13 +229,13 @@ GAMES | 344,764.17 | 239,456.68 | 584,220.85
 REDES | 112,242.16 | 67,520.18 | 179,762.34
 TELEFONIA | 1,599,512.90 | 1,220,468.33 | 2,819,981.23
 
-### 5.2 Estrela: anos nas linhas e semestres nas colunas  (3 linhas)
+### 5.2 Estrela: anos nas linhas e semestres nas colunas 
 ano | primeiro_semestre | segundo_semestre | total
 2024 | 1,346,247.92 | 1,601,308.08 | 2,947,556.00
 2025 | 1,909,896.72 | 2,478,855.92 | 4,388,752.64
 2026 | 2,350,891.08 | 1,648,048.56 | 3,998,939.64
 
-### 5.2 Floco de neve  (3 linhas)
+### 5.2 Floco de neve  
 ano | primeiro_semestre | segundo_semestre | total
 2024 | 1,346,247.92 | 1,601,308.08 | 2,947,556.00
 2025 | 1,909,896.72 | 2,478,855.92 | 4,388,752.64
