@@ -16,19 +16,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
-/**
- * Gerador deterministico da massa de dados (Java puro, sem JPA).
- *
- * <p>Separar a geracao da persistencia permite: (1) a carga JPA ({@link CargaDadosService})
- * e o exportador SQL ({@link ExportadorSql}) produzirem exatamente os mesmos dados;
- * (2) testar o gerador sem banco.</p>
- *
- * <p>Realismo adotado: nomes e enderecos brasileiros, CPFs sinteticos com digito verificador
- * valido, marcas ficticias, precos terminados em ,90, sazonalidade (Dia das Maes, Black Friday,
- * Natal), crescimento anual, tres perfis de cliente (frequente, regular, ocasional) com
- * preferencias de categoria distintas, descontos (PIX e Black Friday) e status coerentes com a
- * idade do pedido.</p>
- */
+
 public final class GeradorDados {
 
     public static final int CLIENTES = 220;
@@ -37,12 +25,12 @@ public final class GeradorDados {
     public static final int PEDIDOS = 2_300;
     public static final long SEMENTE = 20_261_115L;
 
-    /** Primeiro dia com vendas (inclusivo). */
+
     public static final LocalDate DATA_INICIAL = LocalDate.of(2024, 1, 1);
-    /** Fim do periodo (exclusivo): vendas de 01/01/2024 a 31/10/2026. */
+ 
     public static final LocalDate DATA_LIMITE = LocalDate.of(2026, 11, 1);
 
-    // ----------------------------------------------------------------- registros de saida
+
 
     public record LojaDado(String nome, String logradouro, String cidade, String uf, CanalVenda canal) {
     }
@@ -67,7 +55,7 @@ public final class GeradorDados {
     public record PagamentoDado(FormaPagamento forma, BigDecimal valor, LocalDateTime data) {
     }
 
-    /** {@code pagamento} e nulo para pedidos CRIADO e CANCELADO. */
+
     public record PedidoDado(LocalDateTime dataHora, StatusPedido status, int clienteIndice, int lojaIndice,
                              List<ItemDado> itens, PagamentoDado pagamento) {
     }
@@ -77,7 +65,7 @@ public final class GeradorDados {
                         List<PedidoDado> pedidos) {
     }
 
-    // ----------------------------------------------------------------- tabelas de apoio
+
 
     private record Tipo(String prefixo, int minimo, int maximo, String[] variantes) {
     }
@@ -125,10 +113,10 @@ public final class GeradorDados {
                     new Tipo("Cartao de Memoria", 40, 300, new String[]{"128GB", "256GB"})})
     };
 
-    /** Produtos novos, sem venda ate 31/10/2026 (serve para a consulta JPQL de "nunca pedidos"). */
+
     private static final Set<Integer> SEM_VENDAS = Set.of(93, 96, 97, 99);
 
-    /** Preferencia de categoria por segmento: 0 = frequente, 1 = regular, 2 = ocasional. */
+
     private static final double[][] PESO_CATEGORIA = {
             {14, 16, 10, 8, 12, 8, 10, 6, 6, 10},
             {16, 10, 8, 14, 8, 8, 6, 12, 8, 10},
@@ -177,7 +165,7 @@ public final class GeradorDados {
             new LojaDado("Eletro Sao Paulo Paulista", "Av. Paulista, 1578", "Sao Paulo", "SP", CanalVenda.FISICA)
     };
 
-    private static final double[] FATOR_ANO = {0.70, 1.00, 1.30};            // 2024, 2025, 2026
+    private static final double[] FATOR_ANO = {0.70, 1.00, 1.30};           
     private static final double[] FATOR_MES = {0.85, 0.80, 0.95, 0.95, 1.25, 1.05,
             0.95, 1.00, 1.00, 1.10, 1.55, 1.45};
 
@@ -186,12 +174,12 @@ public final class GeradorDados {
     private GeradorDados() {
     }
 
-    /** Gera sempre a mesma massa (semente fixa). */
+
     public static Massa gerar() {
         return new GeradorDados().construir();
     }
 
-    // ----------------------------------------------------------------- construcao
+
 
     private Massa construir() {
         List<LojaDado> lojas = List.of(LOJAS_FIXAS);
@@ -284,14 +272,14 @@ public final class GeradorDados {
     }
 
     private List<PedidoDado> gerarPedidos(List<ProdutoDado> produtos, List<ClienteDado> clientes) {
-        // Calendario com sazonalidade
+    
         int dias = (int) ChronoUnit.DAYS.between(DATA_INICIAL, DATA_LIMITE);
         double[] pesoDia = new double[dias];
         for (int d = 0; d < dias; d++) {
             LocalDate data = DATA_INICIAL.plusDays(d);
             double peso = FATOR_ANO[data.getYear() - 2024] * FATOR_MES[data.getMonthValue() - 1];
             if (data.getMonthValue() == 11 && data.getDayOfMonth() >= 20) {
-                peso *= 1.8; // Black Friday
+                peso *= 1.8; 
             }
             if (data.getDayOfWeek() == DayOfWeek.SATURDAY || data.getDayOfWeek() == DayOfWeek.SUNDAY) {
                 peso *= 0.9;
@@ -300,14 +288,14 @@ public final class GeradorDados {
         }
         double[] cumulativoDia = acumular(pesoDia);
 
-        // Clientes ponderados pelo segmento
+     
         double[] pesoCliente = new double[clientes.size()];
         for (int i = 0; i < pesoCliente.length; i++) {
             pesoCliente[i] = PESO_CLIENTE_POR_SEGMENTO[clientes.get(i).segmento()];
         }
         double[] cumulativoCliente = acumular(pesoCliente);
 
-        // Produtos por categoria, com popularidade decrescente no ranking
+     
         List<List<Integer>> porCategoria = new ArrayList<>();
         for (int c = 0; c < CATEGORIAS.length; c++) {
             porCategoria.add(new ArrayList<>());
@@ -377,9 +365,7 @@ public final class GeradorDados {
         return pedidos;
     }
 
-    // ----------------------------------------------------------------- regras de negocio simuladas
 
-    /** Clientes de fora de BA/SP compram quase sempre online; os demais, 45% online. */
     private int escolherLoja(ClienteDado cliente) {
         boolean foraDasLojas = !cliente.uf().equals("BA") && !cliente.uf().equals("SP");
         if (aleatorio.nextDouble() < (foraDasLojas ? 0.92 : 0.45)) {
@@ -403,7 +389,7 @@ public final class GeradorDados {
         return r < 0.92 ? FormaPagamento.CARTAO_DEBITO : FormaPagamento.BOLETO;
     }
 
-    /** Black Friday (20 a 30/11): 10%; PIX nos demais periodos: 3%. */
+
     private static BigDecimal taxaDesconto(LocalDate data, FormaPagamento forma) {
         if (data.getMonthValue() == 11 && data.getDayOfMonth() >= 20) {
             return new BigDecimal("0.10");
@@ -416,7 +402,7 @@ public final class GeradorDados {
         return r < 0.55 ? 1 : (r < 0.80 ? 2 : (r < 0.92 ? 3 : 4));
     }
 
-    /** Categorias baratas (perifericos, fones, roteadores, armazenamento) vendem mais de 1 unidade. */
+
     private int quantidadeDoItem(int categoria) {
         boolean barata = categoria == 3 || categoria == 7 || categoria == 8 || categoria == 9;
         double r = aleatorio.nextDouble();
@@ -426,7 +412,7 @@ public final class GeradorDados {
         return r < 0.90 ? 1 : 2;
     }
 
-    /** Status coerente com a idade do pedido em relacao ao fim do periodo. */
+  
     private StatusPedido escolherStatus(LocalDate data) {
         long idade = ChronoUnit.DAYS.between(data, DATA_LIMITE);
         double r = aleatorio.nextDouble();
@@ -444,7 +430,7 @@ public final class GeradorDados {
         return r < 0.94 ? StatusPedido.ENTREGUE : StatusPedido.CANCELADO;
     }
 
-    // ----------------------------------------------------------------- utilitarios
+
 
     private String gerarCpf() {
         int[] d = new int[11];
@@ -490,7 +476,7 @@ public final class GeradorDados {
         return cumulativo;
     }
 
-    /** Sorteio ponderado por busca binaria no vetor de pesos acumulados. */
+
     private int sortear(double[] cumulativo) {
         double alvo = aleatorio.nextDouble() * cumulativo[cumulativo.length - 1];
         int baixo = 0;
