@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.2">
+    <persistence-unit name="ecommercePU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>br.edu.bd2.ecommerce.model.Pessoa</class>
+        <class>br.edu.bd2.ecommerce.model.Cliente</class>
+        <class>br.edu.bd2.ecommerce.model.Funcionario</class>
+        <class>br.edu.bd2.ecommerce.model.PerfilCliente</class>
+        <class>br.edu.bd2.ecommerce.model.Categoria</class>
+        <class>br.edu.bd2.ecommerce.model.Produto</class>
+        <class>br.edu.bd2.ecommerce.model.Loja</class>
+        <class>br.edu.bd2.ecommerce.model.Pedido</class>
+        <class>br.edu.bd2.ecommerce.model.ItemPedido</class>
+        <class>br.edu.bd2.ecommerce.model.Pagamento</class>
+
+        <properties>
+            <!-- Conveniencia exclusivamente para a demonstracao academica. -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="false"/>
+            <property name="hibernate.format_sql" value="true"/>
+            <property name="hibernate.jdbc.batch_size" value="30"/>
+            <property name="hibernate.order_inserts" value="true"/>
+            <property name="hibernate.order_updates" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
