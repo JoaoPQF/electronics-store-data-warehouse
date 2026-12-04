@@ -53,7 +53,7 @@ public final class ClienteService {
                         throw new IllegalArgumentException("Email pertence a outro cliente.");
                     });
             cliente.alterarDados(nome, email, endereco);
-            // O cliente ja esta managed: dirty checking substitui UPDATE manual.
+          
             return null;
         });
     }
