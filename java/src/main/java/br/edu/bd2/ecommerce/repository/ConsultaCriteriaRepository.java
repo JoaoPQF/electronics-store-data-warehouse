@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.BiFunction;
 
-/** Tres consultas Criteria API, com filtros opcionais. */
+
 public final class ConsultaCriteriaRepository {
 
     private final EntityManager em;
@@ -26,7 +26,7 @@ public final class ConsultaCriteriaRepository {
         this.em = em;
     }
 
-    // Criteria 01: todos os filtros sao opcionais e combinados dinamicamente.
+   
     public List<Cliente> pesquisarClientes(String nome, String cidade, String uf) {
         CriteriaBuilder cb = em.getCriteriaBuilder();
         CriteriaQuery<Cliente> consulta = cb.createQuery(Cliente.class);
@@ -61,7 +61,7 @@ public final class ConsultaCriteriaRepository {
         return filtros.toArray(Predicate[]::new);
     }
 
-    // Criteria 02: faixa de preco e categoria opcionais.
+   
     public List<Produto> pesquisarProdutos(BigDecimal minimo, BigDecimal maximo, Long categoriaId) {
         CriteriaBuilder cb = em.getCriteriaBuilder();
         CriteriaQuery<Produto> consulta = cb.createQuery(Produto.class);
