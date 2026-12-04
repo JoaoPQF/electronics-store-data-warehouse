@@ -240,7 +240,7 @@ BEGIN
     END LOOP;
     RAISE NOTICE 'OK: venda tardia conservou o endereço da compra; venda no início da nova vigência recebeu o endereço novo.';
 
-    -- Simula um fato legado vinculado à versão atual pelo ETL antigo em apenas um dos DWs.
+ 
     UPDATE dw_floco.fato_venda f SET cliente_sk = c.cliente_sk
     FROM dw_floco.dim_cliente c
     WHERE f.item_pedido_id = item_teste AND c.cliente_id = amostra.cliente_id AND c.atual;
@@ -328,7 +328,7 @@ END
 $restauracao$;
 DROP TABLE teste_e2_estado_original;
 
--- Execute após a carga inicial. As alterações dos cadastros são revertidas no final.
+
 BEGIN ISOLATION LEVEL REPEATABLE READ;
 
 DO $teste$
