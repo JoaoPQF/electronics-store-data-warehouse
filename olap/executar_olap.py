@@ -1,8 +1,4 @@
-"""Executa todas as consultas de olap/consultas_olap.sql, confere estrela x floco de neve
-e grava os resultados em resultados/olap_resultados.txt (material para o relatorio).
 
-Uso: python olap/executar_olap.py     (variaveis DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD)
-"""
 import os
 import re
 from decimal import Decimal
@@ -44,7 +40,7 @@ for bloco in blocos:
         saida.append(f"... (+{len(linhas) - 15} linhas)")
     saida.append("")
 
-# Estrela x floco: titulos "N.M Estrela: ..." e "N.M Floco de neve..."
+
 pares, divergentes = 0, []
 for titulo, linhas in resultados.items():
     m = re.match(r"(\d\.\d) Estrela", titulo)
