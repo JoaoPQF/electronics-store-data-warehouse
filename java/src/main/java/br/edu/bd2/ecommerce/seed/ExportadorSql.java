@@ -17,15 +17,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Exporta a massa do {@link GeradorDados} como comandos INSERT para o esquema que o Hibernate cria.
- * Os identificadores seguem a ordem de persistencia de {@link CargaDadosService} (IDENTITY), logo o
- * resultado e identico ao da carga pelo menu 1 da aplicacao.
- *
- * <p>Uso (nao precisa de Maven nem de banco):
- * {@code javac -d out -sourcepath src/main/java src/main/java/br/edu/bd2/ecommerce/seed/ExportadorSql.java}
- * e {@code java -cp out br.edu.bd2.ecommerce.seed.ExportadorSql dados.sql}</p>
- */
+
 public final class ExportadorSql {
 
     private static final DateTimeFormatter TIMESTAMP = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
@@ -39,7 +31,7 @@ public final class ExportadorSql {
         Massa massa = GeradorDados.gerar();
 
         try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(saida, StandardCharsets.UTF_8))) {
-            // categoria
+         
             List<String> linhas = new ArrayList<>();
             for (int i = 0; i < massa.categorias().size(); i++) {
                 var c = massa.categorias().get(i);
@@ -47,7 +39,7 @@ public final class ExportadorSql {
             }
             escrever(out, "categoria", "id, departamento, nome", linhas);
 
-            // loja
+          
             linhas = new ArrayList<>();
             for (int i = 0; i < massa.lojas().size(); i++) {
                 var l = massa.lojas().get(i);
@@ -56,7 +48,7 @@ public final class ExportadorSql {
             }
             escrever(out, "loja", "id, canal, cidade, logradouro, uf, nome", linhas);
 
-            // produto
+         
             linhas = new ArrayList<>();
             for (int i = 0; i < massa.produtos().size(); i++) {
                 ProdutoDado p = massa.produtos().get(i);
@@ -65,7 +57,6 @@ public final class ExportadorSql {
             }
             escrever(out, "produto", "id, ativo, nome, preco, sku, versao, categoria_id", linhas);
 
-            // pessoa: clientes (1..N) e depois funcionarios, como em CargaDadosService
             linhas = new ArrayList<>();
             int idPessoa = 0;
             for (ClienteDado c : massa.clientes()) {
@@ -80,7 +71,6 @@ public final class ExportadorSql {
             }
             escrever(out, "pessoa", "id, email, cidade, logradouro, uf, nome, versao", linhas);
 
-            // cliente e perfil_cliente
             linhas = new ArrayList<>();
             List<String> perfis = new ArrayList<>();
             for (int i = 0; i < massa.clientes().size(); i++) {
@@ -91,7 +81,7 @@ public final class ExportadorSql {
             escrever(out, "cliente", "cpf, id", linhas);
             escrever(out, "perfil_cliente", "cliente_id, aceita_marketing, telefone", perfis);
 
-            // funcionario
+          
             linhas = new ArrayList<>();
             for (int i = 0; i < massa.funcionarios().size(); i++) {
                 FuncionarioDado f = massa.funcionarios().get(i);
@@ -100,7 +90,7 @@ public final class ExportadorSql {
             }
             escrever(out, "funcionario", "matricula, id, loja_id", linhas);
 
-            // pagamento, pedido e item_pedido (ids na ordem dos pedidos)
+          
             List<String> pagamentos = new ArrayList<>();
             List<String> pedidos = new ArrayList<>();
             List<String> itens = new ArrayList<>();
@@ -132,7 +122,7 @@ public final class ExportadorSql {
             escrever(out, "item_pedido",
                     "id, desconto, preco_unitario, quantidade, valor_bruto, valor_liquido, pedido_id, produto_id", itens);
 
-            // metadados para atualizar as sequencias (lidos pelo script que monta o dump completo)
+            
             System.out.println("categoria=" + massa.categorias().size());
             System.out.println("loja=" + massa.lojas().size());
             System.out.println("produto=" + massa.produtos().size());
