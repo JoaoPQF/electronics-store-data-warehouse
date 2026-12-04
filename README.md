@@ -53,18 +53,7 @@ python olap/comparar_tempos.py 30                   # OLTP x estrela x floco, 30
 
 **5. Mineração:** `python mineracao/kmeans_clientes.py` (testa k=2..6 por silhueta; `K=3` força 3 grupos).
 
-**6. Demonstração ao vivo:** siga `docs/ROTEIRO_DEMONSTRACAO.md`.
 
-## Regras de negócio do ETL (cite no relatório)
-
-- Entram na fato os itens de pedidos com status **diferente de CANCELADO** (venda efetiva ou em andamento).
-- Textos são padronizados em **MAIÚSCULAS sem acento** (ex.: `COMPUTACAO`, não `Computacao`).
-- A dimensão de cliente abre uma versão quando o ETL observa mudança de logradouro, cidade ou UF. Cada fato usa o endereço vigente na data e hora da compra, inclusive em vendas recebidas com atraso.
-- Carga incremental por **assinatura MD5** do item: insere novos, atualiza alterados, remove cancelados/excluídos.
-
-## Verificação da entrega
-
-Os menus Java foram executados com Hibernate e PostgreSQL 18.3, usando JDK 25.0.5.1 LTS e Apache Maven 3.9.16. As cargas iniciais por Java e SQL produziram o mesmo conteúdo nas dez tabelas do OLTP. Os resultados e as correções estão no [registro de verificação](CORRECOES_REALIZADAS.md).
 
 - **Versões:** o projeto usa JDK 25, Jakarta Persistence 3.2 e Hibernate 7.4.16 (existe no Maven Central), e não
   JPA 2.1 / Hibernate 5.2.10 / JDK 8 do PDF. **Confirme com o professor** (modelo de mensagem em `docs/MODELOS.md`).
