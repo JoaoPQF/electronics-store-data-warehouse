@@ -1,5 +1,4 @@
--- Base agregada para mineração K-means: uma linha por cliente.
--- Execute no banco ecommerce_bd2 após carregar o DW.
+
 SELECT
     c.cliente_id,
     MAX(c.nome) AS nome_cliente,
