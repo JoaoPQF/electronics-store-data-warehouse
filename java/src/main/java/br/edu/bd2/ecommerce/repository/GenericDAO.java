@@ -3,7 +3,7 @@ package br.edu.bd2.ecommerce.repository;
 import java.util.List;
 import java.util.Optional;
 
-/** Contrato generico de CRUD exigido na disciplina. */
+
 public interface GenericDAO<T, ID> {
 
     void salvar(T entidade);
